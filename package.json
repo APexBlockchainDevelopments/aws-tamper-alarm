@@ -1,0 +1,20 @@
+{
+  "name": "aws-tamper-alarm",
+  "version": "1.0.0",
+  "description": "Warns you when the code running in AWS Lambda isn't the code you shipped.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc && node dist/scripts/zip.js",
+    "test": "tsc && node dist/test/unit/all.js",
+    "attacks": "npm run build && python3 test/attacks.py"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}
