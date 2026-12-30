@@ -80,14 +80,16 @@ Apply that, then sign what you have now. `signer` is your AWS profile for the ro
 terraform init
 terraform apply
 terraform output -json signer > tamper-alarm.json    # nothing secret in there
-terraform show -json | AWS_PROFILE=signer node aws-tamper-alarm/dist/src/sign.js tamper-alarm.json
+terraform show -json |
+  AWS_PROFILE=signer node aws-tamper-alarm/dist/src/sign.js tamper-alarm.json
 ```
 
 From then on, sign every plan before you apply it:
 
 ```bash
 terraform plan -out=tfplan
-terraform show -json tfplan | AWS_PROFILE=signer node aws-tamper-alarm/dist/src/sign.js tamper-alarm.json
+terraform show -json tfplan |
+  AWS_PROFILE=signer node aws-tamper-alarm/dist/src/sign.js tamper-alarm.json
 terraform apply tfplan
 ```
 
